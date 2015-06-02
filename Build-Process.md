@@ -2,11 +2,11 @@ About the esp-open-rtos build process.
 
 esp-open-rtos has a modular, parallelisable, build process based around GNU Make.
 
-# Program Makefile
+# Per-program Makefile
 
-Each individual esp-open-rtos program has its own Makefile. Each example subdirectory under the 'examples' directory contains an example program.
+Each individual esp-open-rtos program has its own Makefile. Each example subdirectory under the 'examples' directory is an example program with its own Makefile.
 
-The minimum program makefile is very simple:
+Most program makefiles are very simple:
 
 ```
 TARGET=my_program
@@ -18,7 +18,7 @@ include path/to/common.mk
 
 common.mk can be at an absolute or relative path. The program does not have to be in the same directory as esp-open-rtos.
 
-# Makefile targets
+# Make targets
 
 Run `make help` in any program directory for a summary of Makefile targets.
 
