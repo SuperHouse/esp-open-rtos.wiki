@@ -8,7 +8,7 @@ Each individual esp-open-rtos program has its own Makefile. Each example subdire
 
 Most program makefiles are very simple:
 
-```
+```Makefile
 TARGET=my_program
 include path/to/common.mk
 ```
@@ -30,7 +30,7 @@ Dozens of variables in common.mk are assigned with `?=` and can be overridden pe
 
 For example, to override the entry point (pre-`main` routine) for your program:
 
-```
+```Makefile
 TARGET=myprogram
 ENTRY_SYMBOL=wrap_call_user_start
 include ../esp-open-rtos/common.mk
@@ -42,7 +42,7 @@ If you want to override a variable for all programs on your local computer, with
 
 For example, to override the default esptool.py serial port, create this `local.mk`:
 
-```
+```Makefile
 ESPPORT=COM3
 ```
 
@@ -52,7 +52,7 @@ If you want to be very granular with your overrides then you can also create a `
 
 `common.mk` defines a list of source components to build:
 
-```
+```Makefile
 # Source components to compile and link. Each of these are subdirectories                                                                               
 # of the root, with a 'component.mk' file.                                                                                                         
 COMPONENTS     ?= FreeRTOS lwip axtls
@@ -66,7 +66,7 @@ Each component is built from source along with the program. There is a `componen
 
 Default binary libraries are specified in `common.mk` as well:
 
-```
+```Makefile
 # binary esp-iot-rtos SDK libraries to link. These are pre-processed prior to linking.                                                                  
 SDK_LIBS                ?= main net80211 phy pp wpa                                                                                                     
                                                                                                                                                         
