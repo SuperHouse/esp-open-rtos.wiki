@@ -28,11 +28,11 @@ Dozens of variables in common.mk are assigned with `?=` and can be overridden pe
 
 ## Overriding per-program
 
-For example, to override the entry point (pre-`main` routine) for your program:
+For example, to build directory for your program:
 
 ```Makefile
 TARGET=myprogram
-ENTRY_SYMBOL=wrap_call_user_start
+BUILD_DIR=/tmp/custombuild
 include ../esp-open-rtos/common.mk
 ```
 
