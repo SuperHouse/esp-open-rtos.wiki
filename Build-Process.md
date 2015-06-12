@@ -92,8 +92,8 @@ If you want more granularity then you can create a second `local.mk` file in the
 The libraries which are built from source in esp-open-rtos are called "components". `common.mk` defines a list of components to build:
 
 ```Makefile
-# Source components to compile and link. Each of these are subdirectories                                                                               
-# of the root, with a 'component.mk' file.                                                                                                         
+# Source components to compile and link. Each of these are subdirectories
+# of the root, with a 'component.mk' file.
 COMPONENTS     ?= FreeRTOS lwip axtls
 ```
 
@@ -108,11 +108,11 @@ Under the hood, the "program" is really a special component called PROGRAM in Ma
 Default binary libraries are specified in `common.mk` as well:
 
 ```Makefile
-# binary esp-iot-rtos SDK libraries to link. These are pre-processed prior to linking.                                                                  
-SDK_LIBS                ?= main net80211 phy pp wpa                                                                                                     
-                                                                                                                                                        
-# open source libraries linked in                                                                                                           
-LIBS ?= gcc hal      
+# binary esp-iot-rtos SDK libraries to link. These are pre-processed prior to linking.
+SDK_LIBS                ?= main net80211 phy pp wpa
+
+# open source libraries linked in
+LIBS ?= gcc hal
 ```
 
 Libraries listed in `SDK_LIBS` are preprocessed by the build system to prefix `sdk_` onto each symbol name. Libraries listed in `LIBS` are linked directly.
@@ -124,4 +124,3 @@ You can override either of these lists in your own Makefile, as well.
 Build output goes to a `build` subdirectory of the program directory. The ELF binary (for use with gdb or objdump) is `build/<PROGRAM>.out`.
 
 Raw binaries for flashing with esptool.py are output to the `firmware` subdirectory. `make help` describes the `make flash` and `make test` targets, which are useful for flashing the build output.
-
