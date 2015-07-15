@@ -20,3 +20,7 @@ Configure arguments used for newlib:
 ../configure --with-newlib --enable-multilib --disable-newlib-io-c99-formats --disable-newlib-io-long-long --disable-newlib-io-float --disable-newlib-io-long-double --enable-newlib-supplied-syscalls --enable-target-optspace --program-transform-name="s&^&xtensa-lx106-elf-&" --disable-option-checking --with-target-subdir=xtensa-lx106-elf --target=xtensa-lx106-elf --prefix=/home/gus/dev/esp/rtos/open-rtos/libc/ --enable-newlib-nano-malloc --enable-newlib-nano-formatted-io
 ```
 (Disabling some io features may be redundant given nano-formatted-io).
+
+# Using system libc
+
+Pass OWN_LIBC=0 to make (see [Build Process](https://github.com/SuperHouse/esp-open-rtos/wiki/Build-Process)) to compile & link with the toolchain-provided "system" libc instead of the esp-open-rtos libc.
