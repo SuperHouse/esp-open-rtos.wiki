@@ -23,4 +23,4 @@ Configure arguments used for newlib:
 
 # Using system libc
 
-Pass OWN_LIBC=0 to make (see [Build Process](https://github.com/SuperHouse/esp-open-rtos/wiki/Build-Process)) to compile & link with the toolchain-provided "system" libc instead of the esp-open-rtos libc.
+Pass OWN_LIBC=0 to make (see [Build Process](https://github.com/SuperHouse/esp-open-rtos/wiki/Build-Process#overriding-variables)) to compile & link with the toolchain-provided "system" libc instead of the esp-open-rtos libc.
