@@ -94,18 +94,93 @@ The libraries which are built from source in esp-open-rtos are called "component
 ```Makefile
 # Source components to compile and link. Each of these are subdirectories
 # of the root, with a 'component.mk' file.
-COMPONENTS     ?= FreeRTOS lwip axtls
+COMPONENTS     ?= $(EXTRA_COMPONENTS) FreeRTOS lwip axtls core
 ```
 
-(The COMPONENTS variable can also be overriden in your Makefile, if you don't want to build everything.)
+You can use EXTRA_COMPONENTS in your Makefile to add more components, for example libraries found in the 'extras' directory. Or you can override the COMPONENTS variable entirely in your Makefile, if you don't want to build all of the default components.
 
-Each component is built from source along with the program. There is a `component.mk` file in each component directory. The `component.mk` file specifies the source file directories, include directories, and directories to be added to the global include list.
+Each item in the COMPONENTS variable is the path to a directory containing a `component.mk` file. The path is resolved relative to the esp-open-rtos root directory, but it can also be an absolute path to another directory (for out-of-tree components).
 
-Under the hood, the "program" is really a special component called PROGRAM in Make.
+Each component is built from source along with the program. The `component.mk` file specifies the source file directories, include directories, and directories to be added to the global include path.
+
+Under the hood, the "program" is really treated as a special component called PROGRAM.
+
+# Adding a new component
+
+When adding a new modular component to esp-open-rtos (like a library or a driver), start by creating a `component.mk` file with the build details for that component.
+
+Here's a sample `component.mk`, from `extras/rboot-ota/component.mk`:
+
+```make
+# Component makefile for extras/rboot-ota
+
+INC_DIRS += $(rboot-ota_ROOT)
+
+# args for passing into compile rule generation
+rboot-ota_SRC_DIR =  $(rboot-ota_ROOT)
+
+$(eval $(call component_compile_rules,rboot-ota))
+```
+
+This component has the name `rboot-ota`, which is used for the name of the subdirectory where the component will be built and also the name of the interim library (`rboot-ota.a`) that the object files will be linked to. You can use any (unique) name for the component, but for consistency's sake try to use the name of the directory.
+
+The build system automatically assigns a variable `<componentname>_ROOT` which points to the directory that `component.mk` is located in. In this case, `rboot-ota_ROOT` will be the path to `extras/rboot-ota`.
+
+```make
+INC_DIRS += $(rboot-ota_ROOT)
+```
+
+This line appends `extras/rboot-ota` to the global header search path for the esp-open-rtos program. This allows your program (and/or other components) to include header files located in these directories.
+
+```
+# args for passing into compile rule generation
+rboot-ota_SRC_DIR =  $(rboot-ota_ROOT)
+```
+
+`<componentname>_SRC_DIR` is a list of directories to search for source files (.c, .cpp, .S) to build into the component. In this case, we just search in the `extras/rboot-ota` directory. Some components will have a long list of directories here (see `lwip/component.mk` for an example).
+
+If you'd rather specify individual source files instead of directories, replace `<componentname>_SRC_DIR` with `<componentname>_SRC_FILES`.
+
+If you'd like to specify both directories plus some additional source files,use `<componentname>_SRC_DIR` plus `<componentname>_EXTRA_SRC_FILES`.
+
+Try to reference files and directories relative to `$(<componentname>_ROOT)` where possible, so the component is not hard-coded to its position in the overall source tree.
+
+```make
+$(eval $(call component_compile_rules,rboot-ota))
+```
+
+This should be the last line in `component.mk`, and it invokes the `component_compile_rules` macro (defined in `common.mk`) to generate the compiler rules for the component.
+
+The argument to `component_compile_rules` must be the *component name* for this component, as described above.
+
+
+## Private header directories
+
+You can optionally add a variable like this to `component.mk`:
+
+```make
+rboot-ota_INC_DIR =  $(rboot-ota_ROOT)/include/private
+```
+
+`<componentname>_INC_DIR` is a list of directories to add to the include path, only when building the source files for this component. These directories are not added to the global include path for the rest of esp-open-rtos. This lets you have private header directories that don't "spill over" into the rest of the system.
+
+In many cases `<componentname>_INC_DIR` is left unset, as all of the component's header directories are already added to the global `INC_DIRS` list.
+
+## Per-component CFLAGS
+
+You can optionally add a line like this to `component.mk`:
+
+```make
+rboot-ota_CFLAGS = $(CFLAGS) -Wno-address
+```
+
+This allows you to override CFLAGS used when compiling that component's source files, only.
+
+This can be useful if you're compiling third party code that expects certain macros set, or where there are warnings that would otherwise stop the build.
 
 # Binary libraries
 
-Default binary libraries are specified in `common.mk` as well:
+Default binary libraries to link in are specified in `common.mk`:
 
 ```Makefile
 # binary esp-iot-rtos SDK libraries to link. These are pre-processed prior to linking.
@@ -117,7 +192,7 @@ LIBS ?= gcc hal
 
 Libraries listed in `SDK_LIBS` are preprocessed by the build system to prefix `sdk_` onto each symbol name. Libraries listed in `LIBS` are linked directly.
 
-You can override either of these lists in your own Makefile, as well.
+You can override either of these lists in your program's Makefile, if required.
 
 # Build Output
 
