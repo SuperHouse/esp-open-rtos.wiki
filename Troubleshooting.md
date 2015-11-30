@@ -1,5 +1,19 @@
 # Common Compiler Errors
 
+## Linker errors
+
+Such as:
+```
+undefined symbol `malloc' referenced in expression
+```
+```
+multiple definition of `xPortGetFreeHeapSize'
+```
+
+... and similar errors are usually caused by an esp-open-sdk toolchain built with the default setting `STANDALONE=y`. This setting combines incompatible binary Espressif libraries into the toolchain itself.
+
+To work with esp-open-rtos, esp-open-sdk must be compiled with `STANDALONE=n`. [See the Quick Start guide for details](https://github.com/SuperHouse/esp-open-rtos#quick-start). 
+
 ## lwip/ip_addr.h: No such file or directory
 
 ```
