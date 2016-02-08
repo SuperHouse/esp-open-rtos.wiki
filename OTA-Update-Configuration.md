@@ -10,13 +10,21 @@ OTA updates use the open source [rboot](http://github.com/raburton/rboot) bootlo
 
 Note that esp-open-rtos is not a configuration officially supported by esp-open-rtos, so please report bugs to us not to raburton!
 
-Steps to support OTA updates are as follows:
+# "Big flash" mode
 
-# Install esptool2
+rboot supports having multiple "slots" (default 2) for upload, where a valid image can be contained in any slot. A value in the rboot configuration sector tells it which slot to boot from. Usually the OTA mechanism will update an alternative slot (ie if booting slot 1 then upload to slot 0), and then update the config to boot from this slot.
+
+rboot support "big flash" and "non-big-flash" modes. esp-open-rtos only supports using rboot in "big flash" mode. In "big flash" mode every firmware image is flashed at the same offset, modulo 1 megabyte, in the flash. This is handy because the ESP8266 can only map up to 1 megabyte of flash into the execution space at a time, so we can compile one binary image and flash it to any slot.
+
+"Big flash" mode is not the default, so we need to enable it in rboot (see below).
+
+# Steps to support OTA updates
+
+## 1. Install esptool2
 
 A different image tool is required for use with rboot. [Clone/download esptool2 from here](https://github.com/raburton/esptool2) and build it. You can either place it on your PATH or set the `IMGTOOL` environment variable in [a `local.mk` file](https://github.com/SuperHouse/esp-open-rtos/wiki/Build-Process#overriding-variables) to pass a full path to esptool2.
 
-# Download, update, then build rboot
+## 2. Download, update, then build rboot
 
 Download [rboot from its git repo](https://github.com/raburton/rboot).
 
@@ -34,7 +42,7 @@ If esptool2 is on your path then this should work:
 make ESPTOOL2=
 ```
 
-# Flash rboot to the ESP
+## 3. Flash rboot to the ESP
 
 You only need to do this once. Although if you flash a non-OTA-enabled image to the esp8266 at offset 0, you'll need to flash rboot again.
 
@@ -47,7 +55,7 @@ esptool.py -p /dev/ttyUSB0 write_flash -fs 32m 0 firmware/rboot.bin
 
 Replace the `-p` argument with the name of the serial port, and the `-fs` argument with the flash size (32Mbit is common on newer ESP-12/ESP-12E/ESP-12F modules).
 
-# Build and flash an OTA-enabled firmware
+## 4. Build and flash an OTA-enabled firmware
 
 Any esp-open-rtos firmware can be OTA-enabled if you add `OTA=1` to the Makefile. Flashing a firmware built with `OTA=0` will flash over the top of rboot, and you'll have to flash the bootloader again.
 
@@ -72,7 +80,7 @@ Wrote 225280 bytes at 0x00002000 in 6.9 seconds (261.5 kbit/s)...
 
 ... reset the ESP8266 and the ota_basic example should print a message indicating that it is currently running at slot 0/2, offset 0x2000.
 
-# Flashing over TFTP
+## 6. OTA Updating over TFTP
 
 The ota_basic example uses the built-in OTA TFTP server task to update. To flash a new image, look for the IP of the ESP8266 (printed on serial) then use the TFTP command line tool to upload the image:
 
