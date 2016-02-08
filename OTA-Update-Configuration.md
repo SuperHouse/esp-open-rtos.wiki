@@ -12,7 +12,7 @@ Note that esp-open-rtos is not a configuration officially supported by esp-open-
 
 # "Big flash" mode
 
-rboot supports having multiple "slots" (default 2) for upload, where a valid image can be contained in any slot. A value in the rboot configuration sector tells it which slot to boot from. Usually the OTA mechanism will update an alternative slot (ie if booting slot 1 then upload to slot 0), and then update the config to boot from this slot.
+rboot supports having multiple "slots" (two slots by default) for firmware, where a valid image can be contained in any slot. A field in the rboot configuration sector (located near the beginning of the flash) tells it which slot to boot from. During an OTA, the update mechanism will write to an alternative slot (ie if firmware runs from slot 1 then it will write to slot 0), and then update the config sector to boot from this slot.
 
 rboot support "big flash" and "non-big-flash" modes. esp-open-rtos only supports using rboot in "big flash" mode. In "big flash" mode every firmware image is flashed at the same offset, modulo 1 megabyte, in the flash. This is handy because the ESP8266 can only map up to 1 megabyte of flash into the execution space at a time, so we can compile one binary image and flash it to any slot.
 
