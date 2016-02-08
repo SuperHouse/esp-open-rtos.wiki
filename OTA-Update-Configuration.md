@@ -14,7 +14,7 @@ Steps to support OTA updates are as follows:
 
 # Install esptool2
 
-A different image tool is required for use with rboot. [Clone/download esptool2 from here](https://github.com/raburton/esptool2) and build it. You can either place it on your PATH or set the `IMGTOOL` environment variable in a `local.mk` file to the full path to esptool2.
+A different image tool is required for use with rboot. [Clone/download esptool2 from here](https://github.com/raburton/esptool2) and build it. You can either place it on your PATH or set the `IMGTOOL` environment variable in [a `local.mk` file](https://github.com/SuperHouse/esp-open-rtos/wiki/Build-Process#overriding-variables) to pass a full path to esptool2.
 
 # Download, update, then build rboot
 
@@ -49,7 +49,7 @@ Replace the `-p` argument with the name of the serial port, and the `-fs` argume
 
 # Build and flash an OTA-enabled firmware
 
-Any esp-open-rtos firmware can be OTA-enabled if you add `OTA=1` to the Makefile. Flashing a non-OTA-enabled firmware will flash over the top of rboot, and you'll have to flash the bootloader again.
+Any esp-open-rtos firmware can be OTA-enabled if you add `OTA=1` to the Makefile. Flashing a firmware built with `OTA=0` will flash over the top of rboot, and you'll have to flash the bootloader again.
 
 If you're just getting started, try the ota_basic example in the esp-open-rtos source tree:
 
