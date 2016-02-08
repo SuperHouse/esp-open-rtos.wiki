@@ -4,7 +4,11 @@ esp-open-rtos currently supports OTA updates via TFTP, using a built-in TFTP ser
 
 **Important**: TFTP updating is not secure and is not suitable for distribution to end users or use over insecure networks where other parties may have access. Do not use this mechanism for production systems! [This issue](https://github.com/SuperHouse/esp-open-rtos/issues/20) explains the current challenges to having a production-safe OTA update mechanism using TLS.
 
+# Using rboot Bootloader
+
 OTA updates use the open source [rboot](http://github.com/raburton/rboot) bootloader by raburton. This bootloader is not used for the default non-OTA firmware images built by esp-open-rtos.
+
+Note that esp-open-rtos is not a configuration officially supported by esp-open-rtos, so please report bugs to us not to raburton!
 
 Steps to support OTA updates are as follows:
 
@@ -22,7 +26,13 @@ Edit the `rboot.h` header and enable BOOT_BIG_FLASH by uncommenting the `#define
 #define BOOT_BIG_FLASH
 ```
 
-Use 'make' to build the rboot bootloader image. You may need to pass an ESPTOOL2= environment variable to rboot, so it can find the path to esptool2.
+Use 'make' to build the rboot bootloader image. You may need to pass an ESPTOOL2= environment variable to make, so it can find the path to esptool2.
+
+If esptool2 is on your path then this should work:
+
+```
+make ESPTOOL2=
+```
 
 # Flash rboot to the ESP
 
