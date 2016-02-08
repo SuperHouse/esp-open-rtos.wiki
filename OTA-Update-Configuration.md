@@ -1,6 +1,8 @@
 OTA (Over-The Air) Updates allow the ESP8266 to update itself via the WiFi connection.
 
-esp-open-rtos currently supports OTA updates via TFTP, using a built-in TFTP server. Important: TFTP updating is not secure and is not suitable for distribution to end users or use over insecure networks where other parties may have access. Do not use this mechanism for production systems! [This issue](https://github.com/SuperHouse/esp-open-rtos/issues/20) explains the current challenges to having a production-safe OTA update mechanism using TLS.
+esp-open-rtos currently supports OTA updates via TFTP, using a built-in TFTP server.
+
+**Important**: TFTP updating is not secure and is not suitable for distribution to end users or use over insecure networks where other parties may have access. Do not use this mechanism for production systems! [This issue](https://github.com/SuperHouse/esp-open-rtos/issues/20) explains the current challenges to having a production-safe OTA update mechanism using TLS.
 
 OTA updates use the open source [rboot](http://github.com/raburton/rboot) bootloader by raburton. This bootloader is not used for the default non-OTA firmware images built by esp-open-rtos.
 
