@@ -12,7 +12,7 @@ Steps to support OTA updates are as follows:
 
 A different image tool is required for use with rboot. [Clone/download esptool2 from here](https://github.com/raburton/esptool2) and build it. You can either place it on your PATH or set the `IMGTOOL` environment variable in a `local.mk` file to the full path to esptool2.
 
-# Download, patch, then build rboot
+# Download, update, then build rboot
 
 Download [rboot from its git repo](https://github.com/raburton/rboot).
 
