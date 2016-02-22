@@ -15,7 +15,7 @@ https://github.com/projectgus/newlib-xtensa
 
 Any commits that update the 'libc' directory list the newlib commit that the library was built from, as well as the configure and compile arguments.
 
-Look through the [commit history of the libc directory](https://github.com/SuperHouse/esp-open-rtos/commits/master/libc) to see the configure/make statements needed to build.
+Look through the [commit history of the libc directory](https://github.com/SuperHouse/esp-open-rtos/commits/master/libc) to see the configure/make statements needed to build. (Look at the full commit message to see the arguments.)
 
 To update the headers and libraries already in the esp-open-rtos tree, configure with `--prefix=/patho/to/esp-open-rtos/libc` and do a 'make install'.
 
