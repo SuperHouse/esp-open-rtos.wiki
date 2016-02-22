@@ -13,13 +13,11 @@ For now we supply our own libc in the 'libc' directory. This is newlib 2.2.0 plu
 Source:
 https://github.com/projectgus/newlib-xtensa
 
-Any commits that update the 'libc' directory list the newlib commit that the library was built from.
+Any commits that update the 'libc' directory list the newlib commit that the library was built from, as well as the configure and compile arguments.
 
-Configure arguments used for newlib:
-```
-../configure --with-newlib --enable-multilib --disable-newlib-io-c99-formats --disable-newlib-io-long-long --disable-newlib-io-float --disable-newlib-io-long-double --enable-newlib-supplied-syscalls --enable-target-optspace --program-transform-name="s&^&xtensa-lx106-elf-&" --disable-option-checking --with-target-subdir=xtensa-lx106-elf --target=xtensa-lx106-elf --prefix=/home/gus/dev/esp/rtos/open-rtos/libc/ --enable-newlib-nano-malloc --enable-newlib-nano-formatted-io
-```
-(Disabling some io features may be redundant given nano-formatted-io).
+Look through the [commit history of the libc directory](https://github.com/SuperHouse/esp-open-rtos/commits/master/libc) to see the configure/make statements needed to build.
+
+To update the headers and libraries already in the esp-open-rtos tree, configure with `--prefix=/patho/to/esp-open-rtos/libc` and do a 'make install'.
 
 # Using system libc
 
