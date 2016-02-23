@@ -49,7 +49,7 @@ EPC3 is the NMI (Non Maskable Interrupt) exception level. If the exception occur
 
 # Finding source code
 
-The `addr2line` tool allows you look up source code lines based on crash dump addresses. If you take the PC register address and paste it into the addr2line tool, it will print the source code line corresponding to that PC address.
+The `addr2line` tool allows you look up source code lines based on crash dump PC addresses. If you take the EPC1 register address and paste it into the addr2line tool, it will print the source code line corresponding to that PC address.
 
 Launch addr2line and pass in the filename of the ELF binary for your program ('.out' file in the build directory):
 
