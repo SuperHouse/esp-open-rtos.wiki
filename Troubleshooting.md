@@ -44,4 +44,4 @@ If you are editing lwipopts.h a lot, remember you can copy it to your program's 
 
 ## Crash Dumps
 
-The [Crash Dumps](Crash-Dumps) page has details about reading unhandled exception crash dumps.
+The [Crash Dumps](Crash-Dumps) page has details about deciphering the "fatal exception" crash dumps.
