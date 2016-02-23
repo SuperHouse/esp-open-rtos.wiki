@@ -41,3 +41,7 @@ To enable the built-in LWIP IP stack debugging, uncomment `LWIP_DEBUG` in the [l
 See also the [LWIP wiki page](http://lwip.wikia.com/wiki/Debugging_lwIP).
 
 If you are editing lwipopts.h a lot, remember you can copy it to your program's include directory to override the version from the top-level lwip directory.
+
+## Crash Dumps
+
+The [Crash Dumps](Crash-Dumps) page has details about reading unhandled exception crash dumps.
