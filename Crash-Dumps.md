@@ -1,6 +1,6 @@
 # Crash Dumps
 
-When the ESP8266 CPU encounters a fatal exception, it will output a crash dump like this:
+When the ESP8266 CPU encounters a fatal exception, esp-opeen-rtos outputs a crash dump like this:
 
 ```
 Fatal exception (29):
@@ -11,6 +11,8 @@ excvaddr=0x00000000
 depc=0x00000000
 excsave1=0x40221968
 ```
+
+The crash dump code is located in core/app_main.c
 
 # Exception Cause
 
