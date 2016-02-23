@@ -1,6 +1,6 @@
 # Crash Dumps
 
-When the ESP8266 CPU encounters a fatal exception, esp-opeen-rtos outputs a crash dump like this:
+When the ESP8266 CPU encounters a fatal exception, esp-open-rtos outputs a crash dump like this:
 
 ```
 Fatal exception (29):
