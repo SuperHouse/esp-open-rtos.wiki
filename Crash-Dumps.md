@@ -81,11 +81,11 @@ excvaddr=0x00000000
 
 For example, reading from a NULL pointer causes a LoadProhibited exception (28) with EXCVADDR=0. Writing to a NULL pointer causes a StoreProhibited exception (29) with EXCVADDR=0 (writing to a NULL pointer is what caused the example fatal exception at the top of the page).
 
-# Exceptions that are automatically handled
+# Exceptions that get handled
 
 Some regions (Instruction RAM & mapped SPI flash) in the ESP8266 address space require 4 byte aligned word reads and writes. Unaligned or short reads/writes will raise LoadStoreError exceptions.
 
-esp-open-rtos includes a LoadStoreError handler which will automatically "fix" unaligned or non-word reads by replacing them with the necessary aligned word reads.
+esp-open-rtos includes a LoadStoreError handler which will automatically "fix" unaligned or non-word reads by replacing them with the necessary aligned word reads. This lets you store string constants and other data in flash memory ("iram") and then read them character by character as if they were in RAM.
 
-esp-open-rtos cannot fix LoadStoreErrors caused by unaligned stores to these address spaces.
+esp-open-rtos does not fix LoadStoreErrors caused by unaligned stores to these address spaces.
 
