@@ -73,10 +73,13 @@ The `addrsource` tool prints the line number, source function body, and disassem
 
 # excvaddr
 
-EXCVADDR is the memory address the caused the exception, if there was one.
+EXCVADDR is the memory address the caused the exception, if there was one. If you get LoadStore, LoadProhibited or StoreProhibited exception cause then look at the excvaddr to see what load/store address caused the exception:
 
-For example, reading from a NULL pointer causes a LoadProhibited exception (28) with EXCVADDR=0. Writing to a NULL pointer causes a StoreProhibited exception (29) with EXCVADDR=0.
+```
+excvaddr=0x00000000
+```
 
+For example, reading from a NULL pointer causes a LoadProhibited exception (28) with EXCVADDR=0. Writing to a NULL pointer causes a StoreProhibited exception (29) with EXCVADDR=0 (writing to a NULL pointer is what caused the example fatal exception at the top of the page).
 
 # Exceptions that are automatically handled
 
