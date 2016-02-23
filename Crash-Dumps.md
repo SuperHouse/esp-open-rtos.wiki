@@ -32,20 +32,26 @@ The number in parentheses (ie `(29)` in the example above) is an Xtensa exceptio
 
 # EPCx
 
-EPCx gives the program counter (PC) register address at different exception levels, which is the address where the CPU encountered the exception.
+EPCx gives the program counter (PC) register address at different exception levels, which is the program addresses that were in use when the CPU encountered the exception:
+
+```
+epc1=0x40221970
+epc2=0x00000000
+epc3=0x00000000
+```
 
 EPC1 is the normal running exception level, and is usually the PC address to use when debugging the crash dump.
 
 EPC2 is used when a debugger is in use, and otherwise you can expect it to be 0.
 
-EPC3 is the NMI exception level. If the exception occurred outside of the NMI exception handler, this address will be the return address from the NMI and you can ignore it.
+EPC3 is the NMI (Non Maskable Interrupt) exception level. If the exception occurred outside of the NMI exception handler, this address will be the return address from the NMI and you can ignore it.
 
 
 # Finding source code
 
 The `addr2line` tool allows you look up source code lines based on crash dump addresses. If you take the PC register address and paste it into the addr2line tool, it will print the source code line corresponding to that PC address.
 
-Launch addr2line and pass in the filename of the ELF binary ('.out' file):
+Launch addr2line and pass in the filename of the ELF binary for your program ('.out' file in the build directory):
 
 ```
 xtensa-lx106-elf-addr2line -e build/program.out
