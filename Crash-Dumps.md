@@ -21,13 +21,19 @@ The number in parentheses (ie `(29)` in the example above) is an Xtensa exceptio
 | Number | Cause                 | Reason                                                      |
 | ------ | --------------------- | ----------------------------------------------------------- |
 | 0      | IllegalInstruction    | Illegal instruction was executed.                           |
-| 1      | Syscall               |                                                             |
-| 2      | InstructionFetchError |                                                             |
-| 3      | LoadStoreError        | CPU failed to load/store memory (unaligned operation, etc.) |
-| 4      | Level1Interrupt       |                                                             |
+| 1      | Syscall               | SYSCALL instruction encountered (esp-open-rtos does not use syscalls or have a syscall handler, so this is an error) |
+| 2      | InstructionFetchError | Attempt to execute instructions from an illegal address, or read error when fetching instruction |
+| 3      | LoadStoreError        | Attempt to read/write memory in a manner not supported by the hardware (for example, trying to read/write a byte to a memory area that only supports word accesses) |
+| 4      | Level1Interrupt       | (This is normal and should never generate a crash dump)     |
+| 5      | _(reserved/unused)_   | _(Not used by ESP8266 hardware.  Should never occur.)_      |
 | 6      | IntegerDivideByZero   | CPU tried to divide by zero.                                |
-| 28     | LoadProhibited        | CPU tried to load memory outside of valid address space.    |
-| 29     | StoreProhibited       | CPU tried to store memory outside of valid address space.   |
+| 7..8   | _(reserved/unused)_   | _(Not used by ESP8266 hardware.  Should never occur.)_      |
+| 9      | LoadStoreAlignment    | Attempt to read/write memory with an unaligned address (for example, trying to read/write a 32-bit word at an address that is not a multiple of 4) |
+| 10..19 | _(reserved/unused)_   | _(Not used by ESP8266 hardware.  Should never occur.)_      |
+| 20     | InstFetchProhibited   | CPU tried to execute code from a memory region which is not valid for code |
+| 21..27 | _(reserved/unused)_   | _(Not used by ESP8266 hardware.  Should never occur.)_      |
+| 28     | LoadProhibited        | CPU tried to load memory from a region which is protected against reads |
+| 29     | StoreProhibited       | CPU tried to store memory from a region which is protected against writes |
 
 
 # EPCx
@@ -81,6 +87,8 @@ excvaddr=0x00000000
 
 For example, reading from a NULL pointer causes a LoadProhibited exception (28) with EXCVADDR=0. Writing to a NULL pointer causes a StoreProhibited exception (29) with EXCVADDR=0 (writing to a NULL pointer is what caused the example fatal exception at the top of the page).
 
+(Note that the entire region from 0x00000000 to 0x20000000 in the ESP8266 is protected against both reads and writes.  This means that reading/writing to anywhere in that address range will generate an exception (a handy side-effect of this is that, as mentioned, NULL pointer accesses fall in this range, and thus generate exceptions)
+
 # Exceptions that get handled
 
 Some regions (Instruction RAM & mapped SPI flash) in the ESP8266 address space require 4 byte aligned word reads and writes. Unaligned or short reads/writes will raise LoadStoreError exceptions.
@@ -88,4 +96,3 @@ Some regions (Instruction RAM & mapped SPI flash) in the ESP8266 address space r
 esp-open-rtos includes a LoadStoreError handler which will automatically "fix" unaligned or non-word reads by replacing them with the necessary aligned word reads. This lets you store string constants and other data in flash memory ("iram") and then read them character by character as if they were in RAM.
 
 esp-open-rtos does not fix LoadStoreErrors caused by unaligned stores to these address spaces.
-
