@@ -59,7 +59,7 @@ EPC3 is the saved PC from the last time the CPU jumped to the NMI (Non Maskable 
 
 The `addrsource` tool in the `utils/` directory of esp-open-rtos will give you details about a crashing PC address.
 
-The command line arguments are the EPC1 address (from the crash dump and the path to the ELF binary (.out file in the build directory):
+The command line arguments are the EPC1 address (from the crash dump) and the path to the ELF binary (.out file in the build directory):
 
 `addrsource 0x40221970 build/program.out`
 
