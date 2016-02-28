@@ -38,7 +38,9 @@ The number in parentheses (ie `(29)` in the example above) is an Xtensa exceptio
 
 # EPCx
 
-EPCx gives the program counter (PC) register address at different exception levels, which is the program addresses that were in use when the CPU encountered the exception:
+The program counter (PC) is the register in a CPU that points to the currently executing instruction.
+
+EPCx gives the PC register address at different exception levels, which is the program addresses that were in use when the CPU encountered the exception:
 
 ```
 epc1=0x40221970
@@ -46,11 +48,11 @@ epc2=0x00000000
 epc3=0x00000000
 ```
 
-EPC1 is the normal running exception level, and is usually the PC address to use when debugging the crash dump.
+EPC1 is the saved PC address that was in use when the exception occured, assuming it caused an exception at the normal level (level 1). This is *almost always* the PC address to use when debugging a crash dump.
 
-EPC2 is used when a debugger is in use, and otherwise you can expect it to be 0.
+EPC2 is used to save the current PC address when a debugger halted execution. If you're not using a debugger then you can expect it to be 0.
 
-EPC3 is the NMI (Non Maskable Interrupt) exception level. If the exception occurred outside of the NMI exception handler, this address will be the return address from the NMI and you can ignore it.
+EPC3 is the saved PC from the last time the CPU jumped to the NMI (Non Maskable Interrupt) vector. If the crash occurred outside of the NMI exception handler (which is the usual case) then you can completely ignore this address. It can be informative sometimes as it shows you the place where the CPU was running, the last time an NMI occured.
 
 
 # Finding source code
