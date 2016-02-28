@@ -57,9 +57,19 @@ EPC3 is the saved PC from the last time the CPU jumped to the NMI (Non Maskable 
 
 # Finding source code
 
-The `addr2line` tool allows you look up source code lines based on crash dump PC addresses. If you take the EPC1 register address and paste it into the addr2line tool, it will print the source code line corresponding to that PC address.
+The `addrsource` tool in the `utils/` directory of esp-open-rtos will give you details about a crashing PC address.
 
-Launch addr2line and pass in the filename of the ELF binary for your program ('.out' file in the build directory):
+The command line arguments are the EPC1 address (from the crash dump and the path to the ELF binary (.out file in the build directory):
+
+`addrsource 0x40221970 build/program.out`
+
+The `addrsource` tool prints the line number, source function body, and disassembly for the exception address.
+
+# Just line numbers
+
+The `addr2line` tool is a simpler tool that just prints the source code lines based on crash dump PC address.
+
+Launch addr2line with the path to the ELF binary:
 
 ```
 xtensa-lx106-elf-addr2line -e build/program.out
@@ -68,16 +78,11 @@ xtensa-lx106-elf-addr2line -e build/program.out
 Then type/paste in the addresses:
 
 ```
-$ xtensa-lx106-elf-addr2line -e build/program.out 
+$ xtensa-lx106-elf-addr2line -e build/program.out
 0x40221970
 /path/to/program.c:76
 ```
 
-... to get even more details, you can use the `addrsource` tool in the `utils/` directory of esp-open-rtos:
-
-`addrsource 0x40221970 build/program.out`
-
-The `addrsource` tool prints the line number, source function body, and disassembly for the exception address.
 
 # excvaddr
 
@@ -95,6 +100,6 @@ For example, reading from a NULL pointer causes a LoadProhibited exception (28) 
 
 Some regions (Instruction RAM & mapped SPI flash) in the ESP8266 address space require 4 byte aligned word reads and writes. Unaligned or short reads/writes will raise LoadStoreError exceptions.
 
-esp-open-rtos includes a LoadStoreError handler which will automatically "fix" unaligned or non-word reads by replacing them with the necessary aligned word reads. This lets you store string constants and other data in flash memory ("iram") and then read them character by character as if they were in RAM.
+esp-open-rtos includes a LoadStoreError handler (in core/exception_vectors.S) which will automatically "fix" unaligned or non-word reads by replacing them with the necessary aligned word reads. This lets you store string constants and other data in flash memory ("iram") and then read them character by character as if they were in RAM.
 
 esp-open-rtos does not fix LoadStoreErrors caused by unaligned stores to these address spaces.
