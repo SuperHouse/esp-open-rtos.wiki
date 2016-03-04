@@ -59,15 +59,19 @@ EPC3 is the saved PC from the last time the CPU jumped to the NMI (Non Maskable 
 
 The `addrsource` tool in the `utils/` directory of esp-open-rtos will give you details about a crashing PC address.
 
-The command line arguments are the EPC1 address (from the crash dump) and the path to the ELF binary (.out file in the build directory):
+If you are running `addrsource` from your app directory (i.e. the directory that has `build` and `firmware` subdirectories), you can just give it the EPC1 address as the only argument:
 
-`addrsource 0x40221970 build/program.out`
+`addrsource 0x40221970`
+
+If the current directory is somewhere else, you will need to also tell it where to find the ELF binary (.out file in the build directory) to use:
+
+`addrsource 0x40221970 myprogram/build/myprogram.out`
 
 The `addrsource` tool prints the line number, source function body, and disassembly for the exception address.
 
 # Just line numbers
 
-The `addr2line` tool is a simpler tool that just prints the source code lines based on crash dump PC address.
+If all you need is the filename and line number, the `xtensa-lx106-elf-addr2line` tool (provided as part of the cross-compiler suite from esp-open-sdk) is a simpler tool that just prints the source code line numbers based on provided addresses.
 
 Launch addr2line with the path to the ELF binary:
 
