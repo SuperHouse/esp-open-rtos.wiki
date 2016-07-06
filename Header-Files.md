@@ -20,6 +20,8 @@ This directory contains the Espressif ESP8266 SDK access functions, provided in 
 
 In esp-open-rtos, all of the functions provided in these headers are prefixed with `sdk_`, ie `sdk_system_rtc_mem_read`.
 
+The `espressif/` directory also contains the `espressif/esp8266/eagle_soc.h` header, which is Espressif's register access header. This header works via macros `READ_PERI_REG()`, `WRITE_PERI_REG()`, etc. We do not recommend you use this approach for writing register access code, the esp-open-rtos register access headers allow for much more readable code.
+
 # open_esplibs/include/esplibs
 
 This directory contains *internal* interfaces used inside the Espressif SDK libraries. This header interface is *not stable* and **not recommended for use in esp-open-rtos programs**. You will find them used internally inside some `core` functions, and the open_esplibs source functions themselves.
