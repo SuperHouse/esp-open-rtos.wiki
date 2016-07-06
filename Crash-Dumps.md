@@ -31,9 +31,7 @@ _heap_start 0x3fff1380 brk 0x3fff5480 supervisor sp 0x3ffffae0 sp-brk 42592 byte
 arena (total_size) 16640 fordblks (free_size) 0 uordblocks (used_size) 16640
 ```
 
-If you use monitor serial using the `filteroutput.py` tool in the "utils" directory, then the output will automatically have any program addresses translated into source file line numbers. Using the `make test` target also does this:
-
-The code which generates crash dumps is located in core/debug_dumps.c
+The code which generates crash dumps can be found in core/debug_dumps.c
 
 # Exception Cause
 
@@ -72,7 +70,7 @@ epc2=0x00000000
 epc3=0x00000000
 ```
 
-EPC1 is the saved PC address that was in use when the exception occured, assuming it caused an exception at the normal level (level 1). This is *almost always* the PC address to use when debugging a crash dump.
+EPC1 is the saved PC address that was in use when the exception occured, assuming it caused an exception at the normal level (level 1). This is **almost always the PC address to use when debugging a crash dump**.
 
 EPC2 is used to save the current PC address when a debugger halted execution. If you're not using a debugger then you can expect it to be 0.
 
@@ -118,14 +116,14 @@ Once you have some PC addresses (like `0x40208560`), you want to convert them to
 
 ## filteroutput.py
 
-The `filteroutput.py` tool in the `utils/` directory will automatically filter serial output and pick out program addresses, and inject the line numbers. If you use `make test` to flash & run your programs then `filteroutput.py` is already being invoked.
+The `filteroutput.py` tool in the `utils/` directory will automatically filter serial output and pick out program addresses, and inject the line numbers. If you use `make test` to flash & run your programs then `filteroutput.py` is already being used to monitor the serial port.
 
-The crash dump registers from above, run via `filteroutput.py`:
+The crash dump from above, processed with `filteroutput.py`:
 
 ```
 epc1=0x40208560
 
-0x40208560: blinkenTask at /home/gus/dev/esp/rtos/open-rtos/examples/blink/blink.c:51 (discriminator 1)
+0x40208560: blinkenTask at blink.c:51 (discriminator 1)
 
 epc2=0x00000000
 epc3=0x40106530
@@ -136,7 +134,7 @@ excvaddr=0x00000000
 depc=0x00000000
 excsave1=0x40208558
 
-0x40208558: blinkenTask at /home/gus/dev/esp/rtos/open-rtos/examples/blink/blink.c:51 (discriminator 1)
+0x40208558: blinkenTask at blink.c:51 (discriminator 1)
 ```
 
 The line printed under `epc1` shows the line number where the program crashed.
@@ -207,9 +205,9 @@ Stack: SP=0x3fff5040
 0x3fff50b0: 00000000 00000000 00000000 00000000
 ```
 
-The crash dump also includes a chunk of stack RAM, from the current running stack. The current address of the stack pointer (SP) is printed on the first line.
+The crash dump includes a "stack dump" - a chunk of RAM read from the current task's stack. The current address of the stack pointer (SP) is printed on the first line.
 
-FreeRTOS allocates a stack for each task from the heap, so the stack dump may go past the task's stack and include other memory (the stacks of other tasks, or values included on the heap). FreeRTOS uses the magic value 0xa5a5a5a5 as an end-of-stack marker, so you can usually assume that anything after 0xa5a5a5a5 is no longer the stack of your program.
+FreeRTOS allocates each task's stack from the heap at runtime, so the stack dump may go past the end of the task's stack and include other memory (the stacks of other tasks, or other heap memory). FreeRTOS uses the magic value 0xa5a5a5a5 as an end-of-stack marker, so you can usually assume that anything after 0xa5a5a5a5 is no longer the stack of your program.
 
 ## Reading a stack dump
 
@@ -252,7 +250,7 @@ Here's the crash dump:
 Fatal exception (29):
 epc1=0x40211a61
 
-0x40211a61: crash_now at /home/gus/dev/esp/rtos/open-rtos/examples/blink/crash.c:16
+0x40211a61: crash_now at crash.c:16
 
 epc2=0x00000000
 epc3=0x00000000
@@ -260,12 +258,12 @@ excvaddr=0x00000000
 depc=0x00000000
 excsave1=0x40208551
 
-0x40208551: call_crash_now at /home/gus/dev/esp/rtos/open-rtos/examples/blink/crash.c:22
+0x40208551: call_crash_now at crash.c:22
 
 Registers:
 a0 40208551 a1 3fff5020 a2  00000000 a3  00000000
 
-0x40208551: call_crash_now at /home/gus/dev/esp/rtos/open-rtos/examples/blink/crash.c:22
+0x40208551: call_crash_now at crash.c:22
 
 a4  00000000 a5  00000000 a6  00000000 a7  00000000
 a8  00000000 a9  00000000 a10 00000000 a11 00000000
@@ -274,39 +272,41 @@ a12 00000000 a13 00000000 SAR 00000000
 Stack: SP=0x3fff5020
 0x3fff5020: 00000000 00000000 00000000 4020856d
 
-0x4020856d: should_we_crash at /home/gus/dev/esp/rtos/open-rtos/examples/blink/crash.c:31
+0x4020856d: should_we_crash at crash.c:31
 
 0x3fff5030: 00000000 00000000 00000000 4020857e
 
-0x4020857e: init_task at /home/gus/dev/esp/rtos/open-rtos/examples/blink/crash.c:35
+0x4020857e: init_task at crash.c:35
 
 0x3fff5040: 00000000 00000000 00000000 00000000
 0x3fff5050: 00000000 a5a5a5a5 a5a5a5a5 00000290
 ```
 
-Reading from the top down, EPC1 contains the actual crash address - caused by the null pointer dereference in `crash_now`.
+Reading from the top of the crash dump down:
 
-In the Register dump further down, `a0` has value `0x40208551`. This is the return address for the `crash_now` function, and points to the `call_crash_now` calling function.
+EPC1 contains the actual crash address - caused by the null pointer dereference in the `crash_now` function.
 
-In the stack memory dump, the address `0x4020856d` appears. This is the return address from `call_crash_now`, and points to the `should_we_crash` function that's one higher on the call stack.
+Reading down the register dump, `a0` has value `0x40208551`. This is the return address for the `crash_now` function, and points to the `call_crash_now` calling function.
 
-Four words further along in the stack dump is `0x4020857e`, which points to the `init_task` function which calls into `should_we_crash`. You'll usually find a task init function at the "end" of the stack, unless it got corrupted.
+In the stack memory dump, the address `0x4020856d` appears. This is the return address from `call_crash_now`, as it was pushed onto the stack. It points to the `should_we_crash` function that's one higher on the call stack.
 
-Further on in the stack dump, you can see the 0xa5a5a5a5 stack end markers - this confirms for us that anything after this is not part of our stack.
+Four words further along in the stack dump is `0x4020857e`, which points to the `init_task` function which calls into `should_we_crash`. You'll usually find a task init function at the "end" of the stack, unless the stack is corrupt.
 
-So we can quickly assemble an idea of the full call stack of the task at the time of the crash:
+Further on in the stack dump, you can see the 0xa5a5a5a5 stack end marker - this confirms for us that anything after this is not part of our stack.
+
+So we can quickly assemble an idea of the full call trace of the task at the time of the crash:
 
 `init_task` -> `should_we_crash` -> `call_crash_now` -> `crash_now`.
 
-Note that program addresses can appear in the stack dump for other reasons (function pointers, left over data in RAM that hasn't been overwritten yet, etc.) If an address in the stack dump doesn't seem possible, you can probably ignore it.
+Note that program addresses can appear in the stack dump for other reasons (function pointers, left over data in RAM that hasn't been overwritten yet, etc.) If an address in the stack dump doesn't seem like it could possibly have been part of the call trace, you can probably ignore it.
 
 ## Return Address != Call Address
 
-When you look at a gdb backtrace, you see the line numbers of each function call itself. When looking at a raw memory/register dump like this, you're looking at the return addresses - which is the instruction in the calling function that's executed after the function returns.
+When you look at a gdb backtrace, you see the line numbers of each function call itself. When looking at a raw memory/register dump like this, you're looking at the return addresses - which is the instruction in the calling function that's to be executed after the called function returns.
 
-For example, in the example above one of the stack addresses is `0x4020857e` which is crash.c line 31:
+For example, in the dump above one of the stack addresses is `0x4020857e` which is crash.c line 31:
 
-```
+```c
 void __attribute__((noinline)) should_we_crash(bool crash_now)
 {
     if(crash_now) {
@@ -315,16 +315,16 @@ void __attribute__((noinline)) should_we_crash(bool crash_now)
 } // <--- line 31 is here
 ```
 
-Line 31 is the address after call_crash_now() returns - it points to the next instruction executed. You have to look a few lines up in the C code to see where the call was mode. For most source code, this is pretty obvious.
+Line 31 is the address after call_crash_now() returns - it points to the next instruction executed. You have to look a few lines up in the C code to see where the call was made. For most source code, this is pretty obvious.
 
 To get a precise line number, you can run addr2line on a value 3 less than the value in the dump. This works because each instruction is 3 bytes long.
 
 ```
 $ xtensa-lx106-elf-addr2line -e build/blink.out
 0x4020856d
-/home/gus/dev/esp/rtos/open-rtos/examples/blink/blink.c:31
+crash.c:31
 0x4020856a
-/home/gus/dev/esp/rtos/open-rtos/examples/blink/blink.c:29
+crash.c:29
 ```
 
 ... bingo!
