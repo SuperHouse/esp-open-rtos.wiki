@@ -61,6 +61,15 @@ include path/to/common.mk
 
 **Important**: At the moment all files listed should be in subdirectories of the program directory (ie the directory with the Makefile). Otherwise build paths may end up long. If you want to build source files in totally unrelated directories, the best way is probably to make these into separate 'components' (see below). If there is a particular configuration that is hard to build, please [open an issue here](https://github.com/SuperHouse/esp-open-rtos/issues) and we'll figure out together how to support it.
 
+You can also specify headers search path using variable `PROGRAM_INC_DIR`:
+
+```Makefile
+PROGRAM=my_program
+PROGRAM_SRC_DIR=. ./subdir
+PROGRAM_INC_DIR=. ./subdir
+include path/to/common.mk
+```
+
 # Overriding Variables
 
 Dozens of variables in common.mk are assigned with `?=` and can be overridden per-program or per-local-system by adding definitions in the program `Makefile` or a `local.mk` file.
