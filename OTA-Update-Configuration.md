@@ -2,7 +2,7 @@ OTA (Over-The Air) Updates allow the ESP8266 to update itself via the WiFi conne
 
 esp-open-rtos currently supports OTA updates via TFTP, using a built-in TFTP server.
 
-Note that [HomeACcessoryKid / life-cycle-manager](https://github.com/HomeACcessoryKid/life-cycle-manager) offers a very friendly way to securely update OTA.  
+Note that [HomeACcessoryKid/life-cycle-manager](https://github.com/HomeACcessoryKid/life-cycle-manager) offers a very friendly way to securely update OTA.
 It also extended rboot to use power cycles to change behaviour. 20000+ devices out there already used it...
 
 **Important**: TFTP updating is not secure and is not suitable for distribution to end users or use over insecure networks where other parties may have access. Do not use this mechanism for production systems! [This issue](https://github.com/SuperHouse/esp-open-rtos/issues/20) explains the current challenges to having a production-safe OTA update mechanism using TLS.
